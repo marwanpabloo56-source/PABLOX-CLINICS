@@ -107,6 +107,9 @@
   var chipsBox = document.getElementById("botChips");
   if (!bot || !body) return;
 
+  var sub = bot.querySelector(".bot-top small");
+  if (sub) sub.textContent = "ديمو PABLOX — مش العيادة";
+
   var started = false;
   var state = { mode: "idle", name: "", phone: "", service: "" };
 
@@ -155,9 +158,30 @@
     }, delay || 750);
   }
 
+  var DEMO_TAG = "[ديمو PABLOX — مش العيادة]";
+
   function waLink(text) {
-    return "https://wa.me/" + cfg.wa + "?text=" + encodeURIComponent(text);
+    return "https://wa.me/" + cfg.wa + "?text=" + encodeURIComponent(DEMO_TAG + "\n" + text);
   }
+
+  var MED_WORDS = ["الم", "وجع", "بيوجعني", "وجعني", "مغص", "صداع", "سخونيه", "سخونة",
+    "حراره", "حرارة", "تورم", "ورم", "نزيف", "صديد", "التهاب", "حساسيه", "حساسية",
+    "طفح", "بثور", "حكه", "حكة", "تشخيص", "اعراض", "أعراض", "دوخه", "دوخة", "تنميل",
+    "رعشه", "رعشة", "اسهال", "إسهال", "قيء", "كسر", "جرح", "خراج", "طوارئ", "بيسيل",
+    "بيحرقني", "تعبان", "مش قادر", "حبوب", "كلف", "تصبغات", "ضرسي", "سناني"];
+
+  function hasWord(n, w) {
+    return (" " + n + " ").indexOf(" " + norm(w) + " ") > -1;
+  }
+
+  function isMedical(n) {
+    for (var i = 0; i < MED_WORDS.length; i++) {
+      if (hasWord(n, MED_WORDS[i])) return true;
+    }
+    return false;
+  }
+
+  var PRICE_RE = /(بكام|سعر|اسعار|كام|تكلفه|price)/;
 
   function answerFor(text) {
     var n = norm(text);
@@ -185,6 +209,17 @@
 
   function handle(text) {
     var n = norm(text);
+
+    if (state.mode === "idle" && isMedical(n) && !PRICE_RE.test(n)) {
+      typing(function () {
+        addBot(
+          "ده <b>ديمو</b> — المساعد مش بيجاوب على أي أسئلة عن أعراض أو تشخيص.<br>" +
+            "للأسئلة الطبية كلّم العيادة نفسها على واتساب: " +
+            '<a href="' + waLink("السلام عليكم، عايز أستفسر عن حالة طبية") + '" target="_blank" rel="noopener">اضغط هنا</a>'
+        );
+      }, 600);
+      return;
+    }
 
     if (state.mode === "name") {
       state.name = text.trim();
@@ -306,6 +341,20 @@
   });
   window.PABLOX_BOT_OPEN = open;
   }
+  function tagWa() {
+    var DEMO_TAG = "[ديمو PABLOX — مش العيادة]";
+    var links = document.querySelectorAll('a[href^="https://wa.me/"]');
+    for (var i = 0; i < links.length; i++) {
+      try {
+        var u = new URL(links[i].getAttribute("href"));
+        var t = u.searchParams.get("text") || "";
+        if (t.indexOf(DEMO_TAG) === 0) continue;
+        u.searchParams.set("text", DEMO_TAG + "\n" + t);
+        links[i].setAttribute("href", u.toString());
+      } catch (e) {}
+    }
+  }
+  tagWa();
   if (window.BOT) bootBot();
   else window.addEventListener("load", bootBot);
 })();

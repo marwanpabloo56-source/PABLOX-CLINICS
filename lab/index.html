@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/core.css?v=6">
+<link rel="stylesheet" href="../assets/core.css?v=7">
 <style>
   :root{
     --bg:#F6FAFC; --bg2:#EAF4F8; --ink:#0B2233; --mut:#5A7488;
@@ -364,7 +364,7 @@
   </form>
 </div>
 
-<script src="../assets/core.js?v=6"></script>
+<script src="../assets/core.js?v=7"></script>
 <script>
   window.BOT = {
     wa: "201144912455",
@@ -383,7 +383,7 @@
       { k: ["نتيجه", "نتائج", "امتي", "وقت"], a: "أغلب التحاليل بتطلع في نفس اليوم خلال ٤ لـ ٦ ساعات، وبنبعتها على واتساب. المزارع والتحاليل المتخصصة من يوم لـ ٣ أيام." },
       { k: ["زياره", "منزلي", "البيت", "سحب"], a: "الزيارة المنزلية مجانًا لو إجمالي التحاليل فوق ٥٠٠ ج، وغير كده ٥٠ جنيه رسوم داخل المهندسين والعجوزة. المواعيد من ٩ ص لـ ٧ م." },
       { k: ["عنوان", "فين", "مكان", "المهندسين"], a: "المعمل في ٩ شارع جامعة الدول، المهندسين، الدور الأرضي.<br>مواعيد المعمل يوميًا من ٨ ص لـ ١٠ م." },
-      { k: ["تامين", "شركه"], a: "بنستقبل كذا شركة تأمين. ابعتلي اسم الشركة وهتأكدلك من التغطية قبل الحجز." },
+      { k: ["تامين", "شركه"], a: "التأمين بيتأكد من المعمل نفسه. ده ديمو فمش بنتحقق من التغطية هنا." },
       { k: ["دقه", "معتمد", "مضمون"], a: "التحاليل بتتعمل في معملنا بأجهزة آلية بمعايرة يومية، وأي نتيجة غير طبيعية بيراجعها دكتور تحاليل قبل ما تطلع." }
     ]
   };
@@ -392,7 +392,7 @@
   document.getElementById("bookForm").addEventListener("submit", function (e) {
     e.preventDefault();
     var f = e.target;
-    var msg = "طلب تحليل من موقع معمل النور\n" +
+    var msg = "[ديمو PABLOX — مش العيادة]\nطلب تحليل من موقع معمل النور\n" +
       "الاسم: " + f.name.value + "\n" +
       "الموبايل: " + f.phone.value + "\n" +
       "المطلوب: " + f.service.value + "\n" +
