@@ -158,12 +158,6 @@
     }, delay || 750);
   }
 
-  var DEMO_TAG = "[ديمو PABLOX — مش العيادة]";
-
-  function waLink(text) {
-    return "https://wa.me/" + cfg.wa + "?text=" + encodeURIComponent(DEMO_TAG + "\n" + text);
-  }
-
   var MED_WORDS = ["الم", "وجع", "بيوجعني", "وجعني", "مغص", "صداع", "سخونيه", "سخونة",
     "حراره", "حرارة", "تورم", "ورم", "نزيف", "صديد", "التهاب", "حساسيه", "حساسية",
     "طفح", "بثور", "حكه", "حكة", "تشخيص", "اعراض", "أعراض", "دوخه", "دوخة", "تنميل",
@@ -200,10 +194,11 @@
     return bestScore > 0 ? best : null;
   }
 
+  var DEMO_LINE = "ده <b>ديمو</b> — الحجز الحقيقي بيتفعل بعد الاتفاق.<br>للتواصل مع PABLOX: <b>0114 491 2455</b>";
+
   function startBooking() {
-    state.mode = "name";
     typing(function () {
-      addBot("تحت أمرك. إيه الاسم اللي أحجزه بيه؟");
+      addBot(DEMO_LINE);
     }, 600);
   }
 
@@ -214,53 +209,10 @@
       typing(function () {
         addBot(
           "ده <b>ديمو</b> — المساعد مش بيجاوب على أي أسئلة عن أعراض أو تشخيص.<br>" +
-            "للأسئلة الطبية كلّم العيادة نفسها على واتساب: " +
-            '<a href="' + waLink("السلام عليكم، عايز أستفسر عن حالة طبية") + '" target="_blank" rel="noopener">اضغط هنا</a>'
+            "للأسئلة الطبية كلّم العيادة نفسها.<br>" +
+            "ده ديمو — للتواصل مع PABLOX: <b>0114 491 2455</b>"
         );
       }, 600);
-      return;
-    }
-
-    if (state.mode === "name") {
-      state.name = text.trim();
-      state.mode = "phone";
-      typing(function () {
-        addBot("تمام يا " + state.name + " 🌿 ابعتلي رقم الموبايل (11 رقم) وأنا أجهزلك الحجز.");
-      }, 600);
-      return;
-    }
-
-    if (state.mode === "phone") {
-      var digits = text.replace(/\D/g, "");
-      if (digits.length < 10) {
-        typing(function () {
-          addBot("الرقم ناقص شكله. ابعته تاني بالكامل، مثال: 01012345678");
-        }, 500);
-        return;
-      }
-      state.phone = digits;
-      state.mode = "service";
-      typing(function () {
-        addBot("آخر حاجة: عايز تحجز أنهي خدمة؟ اكتب اسمها، أو اكتب «مش متأكد».");
-      }, 600);
-      return;
-    }
-
-    if (state.mode === "service") {
-      state.service = text.trim();
-      state.mode = "idle";
-      var msg =
-        "حجز جديد من موقع " + cfg.clinic + "\n" +
-        "الاسم: " + state.name + "\n" +
-        "الموبايل: " + state.phone + "\n" +
-        "الخدمة: " + state.service;
-      typing(function () {
-        addBot(
-          "تم يا " + state.name + " ✅<br>دوس على اللينك ده يفتحلك واتساب الاستقبال ومكتوب فيه الحجز جاهز:<br>" +
-            '<a href="' + waLink(msg) + '" target="_blank" rel="noopener">إرسال الحجز على واتساب</a>' +
-            "<br><br>ولو عايز تحجز بالكلام، قولي «مواعيد» أو «أسعار»."
-        );
-      }, 700);
       return;
     }
 
@@ -279,8 +231,8 @@
 
     typing(function () {
       addBot(
-        "مش متأكد إني فهمت قصدك. أقدر أساعدك في: <b>الأسعار</b>، <b>المواعيد</b>، <b>العنوان</b>، أو أعمل لك <b>حجز</b> على طول.<br>أو كلم الاستقبال على واتساب: " +
-          '<a href="' + waLink("السلام عليكم، عايز أستفسر عن " + cfg.clinic) + '" target="_blank" rel="noopener">اضغط هنا</a>'
+        "مش متأكد إني فهمت قصدك. أقدر أساعدك في: <b>الأسعار</b>، <b>المواعيد</b>، <b>العنوان</b>.<br>" +
+          "ده ديمو — للتواصل مع PABLOX: <b>0114 491 2455</b>"
       );
     }, 700);
   }
@@ -341,20 +293,6 @@
   });
   window.PABLOX_BOT_OPEN = open;
   }
-  function tagWa() {
-    var DEMO_TAG = "[ديمو PABLOX — مش العيادة]";
-    var links = document.querySelectorAll('a[href^="https://wa.me/"]');
-    for (var i = 0; i < links.length; i++) {
-      try {
-        var u = new URL(links[i].getAttribute("href"));
-        var t = u.searchParams.get("text") || "";
-        if (t.indexOf(DEMO_TAG) === 0) continue;
-        u.searchParams.set("text", DEMO_TAG + "\n" + t);
-        links[i].setAttribute("href", u.toString());
-      } catch (e) {}
-    }
-  }
-  tagWa();
   if (window.BOT) bootBot();
   else window.addEventListener("load", bootBot);
 })();
