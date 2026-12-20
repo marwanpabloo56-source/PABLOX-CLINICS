@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Almarai:wght@300;400;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/core.css?v=3">
+<link rel="stylesheet" href="../assets/core.css?v=6">
 <style>
   :root{
     --bg:#120A14; --bg2:#1A0E1C; --acc:#E9BE84; --acc2:#F08FB6; --acc-ink:#1A0B10;
@@ -28,6 +28,18 @@
   .doctor{display:flex;gap:20px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px}
   .doctor img{width:120px;height:120px;border-radius:20px;object-fit:cover;flex:none}
   @media(max-width:820px){.offers{grid-template-columns:1fr}.doctor{flex-direction:column;text-align:center}}
+
+  .hero-bg .scrim{background:linear-gradient(90deg,rgba(16,6,16,.10) 0%,rgba(16,6,16,.55) 30%,rgba(16,6,16,.92) 60%,rgba(16,6,16,.98) 100%)}
+  .beams{position:absolute;inset:0;overflow:hidden}
+  .beams i{position:absolute;top:-25%;inset-inline-start:16%;width:2px;height:150%;background:linear-gradient(180deg,transparent,rgba(233,190,132,.95),rgba(240,143,182,.25),transparent);transform:rotate(18deg);box-shadow:0 0 26px 7px rgba(240,143,182,.35);animation:beamPulse 4.5s ease-in-out infinite}
+  .beams i:nth-child(2){inset-inline-start:33%;transform:rotate(24deg);animation-delay:1.3s;opacity:.6}
+  .beams i:nth-child(3){inset-inline-start:7%;transform:rotate(11deg);animation-delay:2.5s;opacity:.45}
+  @keyframes beamPulse{0%,100%{opacity:.2}50%{opacity:.95}}
+  .ring{position:absolute;border-radius:50%;border:1px solid rgba(233,190,132,.35);inset-inline-start:11%;bottom:14%;width:200px;height:200px;animation:ringPulse 6s ease-out infinite}
+  .ring.r2{width:320px;height:320px;inset-inline-start:5%;bottom:6%;animation-delay:2.2s;border-color:rgba(240,143,182,.25)}
+  @keyframes ringPulse{0%{transform:scale(.8);opacity:.85}100%{transform:scale(1.35);opacity:0}}
+  @media(max-width:980px){.ring{display:none}}
+
 </style>
 <noscript><style>.reveal{opacity:1 !important;transform:none !important}</style></noscript>
 </head>
@@ -50,30 +62,39 @@
 </header>
 
 <main>
-  <section class="hero">
-    <div class="wrap hero-grid">
-      <div>
-        <span class="eyebrow">مركز جلدية وليزر — مدينة نصر</span>
-        <h1>بشرة أهدى، وثقة <em>من أول جلسة</em></h1>
-        <p class="lead">ليزر إزالة الشعر، تنظيف بشرة عميق، هيالورونيك وبوتوكس، وعلاج حبوب وتصبغات. أجهزة حديثة، ودكتورة بتشرحلك كل جلسة قبل ما تبدأ.</p>
-        <div class="hero-cta">
-          <a class="btn" href="#book">احجز استشارة مجانية</a>
-          <a class="btn ghost" href="#prices">الأسعار والباقات</a>
-        </div>
-        <div class="trust">
-          <div><b>9</b>سنين خبرة</div>
-          <div><b>+2500</b>جلسة ليزر</div>
-          <div><b>0</b>وقت انتظار</div>
-          <div><b>7</b>أيام عمل</div>
-        </div>
+  
+<section class="hero">
+  <div class="hero-bg">
+    <img class="hero-img" src="../assets/img/derma/hero.jpg" alt="جلسة ليزر على الوجه">
+    <div class="scrim"></div><div class="scrim2"></div>
+    <div class="orb o1"></div><div class="orb o2"></div>
+    <div class="beams"><i></i><i></i><i></i></div>
+    <div class="ring r1"></div><div class="ring r2"></div>
+    <div class="sparks"><i></i><i></i><i></i><i></i><i></i></div>
+  </div>
+  <div class="hero-in">
+    <div class="hero-copy">
+      <span class="eyebrow">مركز جلدية وليزر — مدينة نصر</span>
+      <h1>بشرة أهدى، وثقة <em>من أول جلسة</em></h1>
+      <p class="lead">ليزر إزالة الشعر، تنظيف بشرة عميق، هيالورونيك وبوتوكس، وعلاج حبوب وتصبغات. أجهزة حديثة، ودكتورة بتشرحلك كل جلسة قبل ما تبدأ.</p>
+      <div class="hero-cta">
+        <a class="btn" href="#book">احجز استشارة مجانية</a>
+        <a class="btn ghost" href="#prices">الأسعار والباقات</a>
       </div>
-      <div class="hero-media">
-        <div class="shot"><img src="../assets/img/derma/hero.jpg" alt="جلسة ليزر في المركز" loading="eager"></div>
-        <div class="float-card fc-1"><span class="dot"></span><div><b>استشارة مجانية</b>مع أول جلسة</div></div>
-        <div class="float-card fc-2"><div><b>أجهزة ٢٠٢٦</b>معتمدة</div></div>
+      <div class="hero-chips">
+        <div class="hchip"><span class="dot"></span> استشارة <b>مجانية</b></div>
+        <div class="hchip">أجهزة <b>٢٠٢٦ معتمدة</b></div>
+        <div class="hchip">تقسيط <b>٣ و٦ شهور</b></div>
+      </div>
+      <div class="trust">
+        <div><b>9</b>سنين خبرة</div>
+        <div><b>+2500</b>جلسة ليزر</div>
+        <div><b>0</b>وقت انتظار</div>
+        <div><b>7</b>أيام عمل</div>
       </div>
     </div>
-  </section>
+  </div>
+</section>
 
   <div class="strip">
     <div class="strip-in">
@@ -276,7 +297,7 @@
   </form>
 </div>
 
-<script src="../assets/core.js?v=3"></script>
+<script src="../assets/core.js?v=6"></script>
 <script>
   window.BOT = {
     wa: "201144912455",

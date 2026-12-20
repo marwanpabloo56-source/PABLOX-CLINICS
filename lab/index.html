@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/core.css?v=3">
+<link rel="stylesheet" href="../assets/core.css?v=6">
 <style>
   :root{
     --bg:#F6FAFC; --bg2:#EAF4F8; --ink:#0B2233; --mut:#5A7488;
@@ -73,6 +73,22 @@
   .fl b{display:block;font-size:15px;margin-bottom:6px}
   .fl span{font-size:13px;color:#5A7488}
   @media(max-width:900px){.pkg{grid-template-columns:1fr}.flow{grid-template-columns:1fr 1fr}}
+
+  .hero-bg .scrim{background:linear-gradient(90deg,rgba(4,14,26,.10) 0%,rgba(4,14,26,.50) 28%,rgba(4,14,26,.90) 58%,rgba(4,14,26,.98) 100%)}
+  .hero h1{color:#F2FBFF}
+  .hero .lead{color:#CFE7F5}
+  .tube{position:absolute;width:clamp(70px,8vw,110px);inset-inline-start:9%;top:38%;filter:drop-shadow(0 24px 44px rgba(0,0,0,.6)) drop-shadow(0 0 34px rgba(47,128,237,.55));animation:tubeFloat 8s ease-in-out infinite}
+  @keyframes tubeFloat{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-16px) rotate(2deg)}}
+  .bubbles i{position:absolute;border-radius:50%;background:rgba(140,225,255,.35);border:1px solid rgba(190,245,255,.7);box-shadow:0 0 16px rgba(120,220,255,.5);animation:rise 10s linear infinite}
+  .bubbles i:nth-child(1){width:10px;height:10px;inset-inline-start:14%;bottom:6%;animation-delay:0s}
+  .bubbles i:nth-child(2){width:6px;height:6px;inset-inline-start:20%;bottom:10%;animation-delay:1.6s}
+  .bubbles i:nth-child(3){width:14px;height:14px;inset-inline-start:11%;bottom:14%;animation-delay:3.2s}
+  .bubbles i:nth-child(4){width:8px;height:8px;inset-inline-start:26%;bottom:4%;animation-delay:4.8s}
+  .bubbles i:nth-child(5){width:5px;height:5px;inset-inline-start:17%;bottom:20%;animation-delay:6.4s}
+  .bubbles i:nth-child(6){width:11px;height:11px;inset-inline-start:23%;bottom:2%;animation-delay:8s}
+  @keyframes rise{0%{transform:translateY(0) scale(.6);opacity:0}15%{opacity:.9}100%{transform:translateY(-58vh) scale(1.15);opacity:0}}
+  @media(max-width:980px){.tube{display:none}.bubbles{display:none}}
+
 </style>
 <noscript><style>.reveal{opacity:1 !important;transform:none !important}</style></noscript>
 </head>
@@ -95,30 +111,55 @@
 </header>
 
 <main>
-  <section class="hero">
-    <div class="wrap hero-grid">
-      <div>
-        <span class="eyebrow">معمل تحاليل — المهندسين</span>
-        <h1>تحليل دقيق، <em>ونتيجة على واتساب</em> في نفس اليوم</h1>
-        <p class="lead">معمل النور للتحاليل الطبية: سحب عينة في المعمل أو في بيتك، نتائج معتمدة، وتقرير مفهوم مش أرقام بس. الباقات والأسعار قدامك من الأول.</p>
-        <div class="hero-cta">
-          <a class="btn" href="#book">احجز سحب عينة في البيت</a>
-          <a class="btn ghost" href="#packages">شوف الباقات</a>
-        </div>
-        <div class="trust">
-          <div><b>+60</b>تحليل</div>
-          <div><b>4</b>ساعات للنتيجة</div>
-          <div><b>+15000</b>عينة</div>
-          <div><b>0</b>مصاريف زيارة</div>
-        </div>
+  
+<section class="hero">
+  <div class="hero-bg">
+    <img class="hero-img" src="../assets/img/lab/hero.jpg" alt="أنبوب تحاليل بسائل أزرق">
+    <div class="scrim"></div><div class="scrim2"></div>
+    <div class="orb o1"></div><div class="orb o2"></div>
+    <svg class="tube" viewBox="0 0 90 230" aria-hidden="true">
+      <defs>
+        <linearGradient id="glass" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0" stop-color="#ffffff" stop-opacity="0.35"/>
+          <stop offset="0.35" stop-color="#ffffff" stop-opacity="0.08"/>
+          <stop offset="1" stop-color="#ffffff" stop-opacity="0.3"/>
+        </linearGradient>
+        <linearGradient id="liq" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#7FE3FF"/><stop offset="1" stop-color="#1E6BFF"/>
+        </linearGradient>
+      </defs>
+      <rect x="20" y="16" width="50" height="196" rx="25" fill="url(#glass)" stroke="rgba(255,255,255,.5)" stroke-width="2"/>
+      <rect x="24" y="118" width="42" height="90" rx="21" fill="url(#liq)"/>
+      <rect x="24" y="118" width="42" height="10" fill="#A9F0FF" opacity=".8"/>
+      <rect x="14" y="8" width="62" height="14" rx="7" fill="#DFF6FF" opacity=".85"/>
+      <rect x="33" y="40" width="6" height="120" rx="3" fill="#ffffff" opacity=".35"/>
+    </svg>
+    <div class="bubbles"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="sparks"><i></i><i></i><i></i><i></i><i></i></div>
+  </div>
+  <div class="hero-in">
+    <div class="hero-copy">
+      <span class="eyebrow">معمل تحاليل — المهندسين</span>
+      <h1>تحليل دقيق، <em>ونتيجة على واتساب</em> في نفس اليوم</h1>
+      <p class="lead">معمل النور للتحاليل الطبية: سحب عينة في المعمل أو في بيتك، نتائج معتمدة، وتقرير مفهوم مش أرقام بس. الباقات والأسعار قدامك من الأول.</p>
+      <div class="hero-cta">
+        <a class="btn" href="#book">احجز سحب عينة في البيت</a>
+        <a class="btn ghost" href="#packages">شوف الباقات</a>
       </div>
-      <div class="hero-media">
-        <div class="shot"><img src="../assets/img/lab/hero.jpg" alt="أنابيب تحاليل في المعمل" loading="eager"></div>
-        <div class="float-card fc-1"><span class="dot"></span><div><b>النتيجة ٤ ساعات</b>على واتساب</div></div>
-        <div class="float-card fc-2"><div><b>زيارة منزلية</b>مجانًا فوق ٥٠٠ ج</div></div>
+      <div class="hero-chips">
+        <div class="hchip"><span class="dot"></span> النتيجة <b>في ٤ ساعات</b></div>
+        <div class="hchip">زيارة منزلية <b>مجانًا فوق ٥٠٠ ج</b></div>
+        <div class="hchip">+٦٠ <b>تحليل</b></div>
+      </div>
+      <div class="trust">
+        <div><b>+60</b>تحليل</div>
+        <div><b>4</b>ساعات للنتيجة</div>
+        <div><b>+15000</b>عينة</div>
+        <div><b>0</b>مصاريف زيارة</div>
       </div>
     </div>
-  </section>
+  </div>
+</section>
 
   <div class="strip">
     <div class="strip-in">
@@ -323,7 +364,7 @@
   </form>
 </div>
 
-<script src="../assets/core.js?v=3"></script>
+<script src="../assets/core.js?v=6"></script>
 <script>
   window.BOT = {
     wa: "201144912455",

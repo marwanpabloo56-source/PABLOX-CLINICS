@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@300;500;700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/core.css?v=3">
+<link rel="stylesheet" href="../assets/core.css?v=6">
 <style>
   .hero h1{font-size:clamp(33px,5.4vw,62px)}
   .svc .card{display:flex;flex-direction:column}
@@ -25,6 +25,9 @@
   .quote .who i{width:34px;height:34px;border-radius:50%;background:linear-gradient(140deg,var(--acc),var(--acc2));display:grid;place-items:center;color:#04150F;font-style:normal;font-weight:900;font-size:14px}
   .note-line{font-size:12px;color:var(--mut);text-align:center;margin-top:14px}
   @media(max-width:720px){.doc{grid-template-columns:1fr}}
+
+  .hero-bg .scrim{background:linear-gradient(90deg,rgba(3,7,12,.08) 0%,rgba(3,7,12,.45) 26%,rgba(3,7,12,.90) 58%,rgba(3,7,12,.98) 100%)}
+
 </style>
 <noscript><style>.reveal{opacity:1 !important;transform:none !important}</style></noscript>
 </head>
@@ -48,30 +51,38 @@
 </header>
 
 <main>
-  <section class="hero">
-    <div class="wrap hero-grid">
-      <div>
-        <span class="eyebrow">عيادة أسنان في المعادي</span>
-        <h1>ابتسامتك تستاهل <em>دكتور شاطر</em> وميعاد يريحك</h1>
-        <p class="lead">كشف، حشو، تبييض بالليزر، تقويم شفاف وزراعة، في عيادة مريحة ومعقّمة. الأسعار مكتوبة قبل ما تبدأ، والخطة العلاجية بتوصلك مكتوبة على واتساب.</p>
-        <div class="hero-cta">
-          <a class="btn" href="#book">احجز ميعادك دلوقتي</a>
-          <a class="btn ghost" href="#prices">شوف الأسعار الأول</a>
-        </div>
-        <div class="trust">
-          <div><b>12</b>سنة خبرة</div>
-          <div><b>4.9</b>تقييم المرضى</div>
-          <div><b>+4000</b>حالة ناجحة</div>
-          <div><b>6</b>شهور تقسيط</div>
-        </div>
+  
+<section class="hero">
+  <div class="hero-bg">
+    <img class="hero-img" src="../assets/img/dental/hero.jpg" alt="ابتسامة أسنان بيضاء">
+    <div class="scrim"></div><div class="scrim2"></div>
+    <div class="orb o1"></div><div class="orb o2"></div>
+    <div class="sparks"><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="sweep"></div>
+  </div>
+  <div class="hero-in">
+    <div class="hero-copy">
+      <span class="eyebrow">عيادة أسنان في المعادي</span>
+      <h1>ابتسامتك تستاهل <em>دكتور شاطر</em> وميعاد يريحك</h1>
+      <p class="lead">كشف، حشو، تبييض بالليزر، تقويم شفاف وزراعة، في عيادة مريحة ومعقّمة. الأسعار مكتوبة قبل ما تبدأ، والخطة العلاجية بتوصلك مكتوبة على واتساب.</p>
+      <div class="hero-cta">
+        <a class="btn" href="#book">احجز ميعادك دلوقتي</a>
+        <a class="btn ghost" href="#prices">شوف الأسعار الأول</a>
       </div>
-      <div class="hero-media">
-        <div class="shot"><img src="../assets/img/dental/hero.jpg" alt="عيادة أسنان حديثة" loading="eager"></div>
-        <div class="float-card fc-1"><span class="dot"></span><div><b>أقرب ميعاد</b>النهاردة ٧:٣٠ م</div></div>
-        <div class="float-card fc-2"><div><b>تعقيم كامل</b>أدوات لكل مريض</div></div>
+      <div class="hero-chips">
+        <div class="hchip"><span class="dot"></span> أقرب ميعاد <b>النهاردة ٧:٣٠ م</b></div>
+        <div class="hchip">تعقيم كامل <b>لكل مريض</b></div>
+        <div class="hchip">تقسيط <b>٦ شهور</b></div>
+      </div>
+      <div class="trust">
+        <div><b>12</b>سنة خبرة</div>
+        <div><b>4.9</b>تقييم المرضى</div>
+        <div><b>+4000</b>حالة ناجحة</div>
+        <div><b>6</b>شهور تقسيط</div>
       </div>
     </div>
-  </section>
+  </div>
+</section>
 
   <div class="strip">
     <div class="strip-in">
@@ -297,7 +308,7 @@
   </form>
 </div>
 
-<script src="../assets/core.js?v=3"></script>
+<script src="../assets/core.js?v=6"></script>
 <script>
   window.BOT = {
     wa: "201144912455",
