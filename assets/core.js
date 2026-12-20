@@ -94,6 +94,7 @@
   }
 
   /* ---------- assistant ---------- */
+  function bootBot() {
   var cfg = window.BOT;
   if (!cfg) return;
 
@@ -304,4 +305,7 @@
     if (e.key === "Escape") close();
   });
   window.PABLOX_BOT_OPEN = open;
+  }
+  if (window.BOT) bootBot();
+  else window.addEventListener("load", bootBot);
 })();
